@@ -1,52 +1,49 @@
 import { Link } from "react-router-dom";
-import logo from '../../img/logo.png';
-import { Nav, Offcanvas } from 'react-bootstrap';
 
-interface SidebarProps {
-    show: boolean;
-    handleClose: () => void;
-}
-
-function Sidebar({ show, handleClose }: SidebarProps) {
-    
-    // Cor de fundo mais escura para o sidebar
-    const sidebarBgColor = "#0d1117";
-
-    return (
-        <Offcanvas show={show} onHide={handleClose} placement="start" style={{ backgroundColor: sidebarBgColor, color: 'white', width: '280px' }}>
-            <Offcanvas.Header closeButton>
-                <Offcanvas.Title>
-                    <div className="d-flex flex-column align-items-center">
-                        <img src={logo} alt="logo" className="rounded-circle mb-2" width="100" height="100" />
-                        <span className="fs-4">Marketing Pro</span>
-                    </div>
-                </Offcanvas.Title>
-            </Offcanvas.Header>
-            <Offcanvas.Body>
-                <hr className="mt-0" />
-                <Nav variant="pills" className="flex-column mb-auto" onClick={handleClose}>
-                    <Nav.Item>
-                        <Nav.Link as={Link} to="/" className="text-white fs-5 mb-1"><i className="bi bi-speedometer2 me-3"></i>Dashboard</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                        <Nav.Link as={Link} to="/empresas" className="text-white fs-5 mb-1"><i className="bi bi-building me-3"></i>Empresas</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                        <Nav.Link as={Link} to="/campanhas" className="text-white fs-5 mb-1"><i className="bi bi-megaphone me-3"></i>Campanhas</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                        <Nav.Link as={Link} to="/clientes" className="text-white fs-5 mb-1"><i className="bi bi-people me-3"></i>Clientes</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                        <Nav.Link as={Link} to="/usuarios" className="text-white fs-5 mb-1"><i className="bi bi-person-gear me-3"></i>Usuários</Nav.Link>
-                    </Nav.Item>
-                    <Nav.Item>
-                        <Nav.Link as={Link} to="/relatorios" className="text-white fs-5 mb-1"><i className="bi bi-file-earmark-bar-graph me-3"></i>Relatórios</Nav.Link>
-                    </Nav.Item>
-                </Nav>
-            </Offcanvas.Body>
-        </Offcanvas>
-    );
+function Sidebar() {
+  return (
+    <div className="bg-dark text-white vh-100 p-3" style={{ width: "250px" }}>
+      <div className="text-center mb-4">
+        <img
+          src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMu
+b3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiMwMDdCQzgiLz4KPHRleHQgeD0iMjUi
+IHk9IjMwIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iQXJpYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIj5TPC90
+ZXh0Pgo8L3N2Zz4="
+          alt="logo"
+          className="img-fluid"
+          style={{ maxHeight: "80px" }}
+        />
+      </div>
+      <ul>
+        <li>
+          <a href="/" className="nav-link text-white">Home</a>
+        </li>
+        <li>
+          <a
+            href="#submenucadastro"
+            className="nav-link text-white"
+            data-bs-toggle="collapse"
+            role="button"
+            aria-expanded="false"
+            aria-controls="submenucadastro"
+          >
+            Cadastro
+          </a>
+          <ul className="collapse ps-3" id="submenucadastro">
+            <li>
+             <Link to="/usuario" 
+             className="nav-link text-white">Usuário</Link>
+            </li>
+            <li>
+            <Link to="/carrinho" 
+            className="nav-link text-white">Carrinho</Link>
+              
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  );
 }
 
 export default Sidebar;

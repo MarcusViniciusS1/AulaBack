@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { loginSucesso } from "../../redux/authSlice";
 import { LoginNovo, type LoginRequest } from "../../services/authService";
 
+
 function Login() {
   const navigator = useNavigate();
   const dispatch = useDispatch();
@@ -22,26 +23,50 @@ function Login() {
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    debugger;
     event.preventDefault();
 
     try {
-      // 1. Chama a API de login. Se der certo, o cookie é salvo no navegador.
-      await LoginNovo(formData);
 
-      // 2. Se não houve erro, o login foi um sucesso.
-      const usuarioLogin = {
-        usuario: { email: formData.email, nome: "" }, // O nome pode ser buscado depois
-      };
+      const loginResponse = await LoginNovo(formData);
+      const token = loginResponse.token;
 
-      // 3. Informa ao Redux que o usuário está autenticado.
-      dispatch(loginSucesso(usuarioLogin));
+      console.log(token);
+      if (token != null) {
 
-      // 4. Redireciona para a página principal.
-      navigator("/");
+        const usuarioLogin = {
+          usuario: { email: formData.email, nome: "" },
+          token: token
+        };
+        
+        dispatch(loginSucesso(usuarioLogin));
+
+        navigator("/")
+      }
+
+
+      // Exemplo de fetch
+      // const response = await fetch(API_URL + "auth/login", {
+      //   method: 'POST',
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify(formData)
+      // });
+
+      // if(!response.ok){
+      //   throw new Error("Erro ao Logar usuário!")
+      // }
+
+      // const data : LoginResponse = await response.json();
+
+      // console.log(data.token);
+
+
+
 
     } catch (error) {
-      console.error("Erro ao logar:", error);
-      alert("Falha no login. Verifique seu email e senha.");
+
     }
   }
 

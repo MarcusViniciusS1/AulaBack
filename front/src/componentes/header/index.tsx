@@ -1,23 +1,14 @@
-import { Navbar, Container, Button } from 'react-bootstrap';
+import { Link } from "react-router-dom";
 
-interface HeaderProps {
-    toggleSidebar: () => void;
-}
 
-function Header({ toggleSidebar }: HeaderProps) {
-    return (
-        <Navbar bg="dark" variant="dark" expand={false} sticky="top" className="shadow-sm">
-            <Container fluid>
-                <Button variant="outline-light" onClick={toggleSidebar}>
-                    <i className="bi bi-list fs-4"></i>
-                </Button>
-                <Navbar.Brand className="mx-auto fw-bold fs-4">
-                    Gerenciamento de Marketing
-                </Navbar.Brand>
-                {/* Espaçador para manter o título perfeitamente centralizado */}
-                <div style={{ width: '48px' }}></div>
-            </Container>
-        </Navbar>
+function Header(){
+    return(
+        <header className="bg-dark">
+            <nav className="container d-flex justify-content-start gap-3 py-3">
+                <Link to="/" className="text-white text-decoration-none">Home</Link>
+                <Link to="/usuarios" className="text-white text-decoration-none">Usuarios</Link>
+            </nav>
+        </header>
     );
 }
 

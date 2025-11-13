@@ -1,5 +1,6 @@
 package com.senac.aulafull.domain.entities;
 
+
 import com.senac.aulafull.application.dto.usuario.UsuarioRequestDto;
 import com.senac.aulafull.application.dto.usuario.UsuarioResponseDto;
 import jakarta.persistence.*;
@@ -33,6 +34,7 @@ public class Usuario implements UserDetails {
         }
     }
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -40,16 +42,12 @@ public class Usuario implements UserDetails {
     private String CPF;
     private String senha;
     private String email;
-    private String role;
 
-    // Adicione este campo
-    private String perfil;
+    private String role;
 
     private LocalDateTime dataCadastro;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "empresa_id")
-    private Empresa empresa;
+    private String tokenSenha;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -60,7 +58,17 @@ public class Usuario implements UserDetails {
         }else {
             return List.of(new SimpleGrantedAuthority("ROLE_USER"));
         }
+
     }
+
+
+
+
+
+
+
+
+
 
     @Override
     public String getPassword() {

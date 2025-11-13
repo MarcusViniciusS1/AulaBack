@@ -1,12 +1,28 @@
 import api from "./api";
 
+
 export interface LoginRequest {
     email: string,
     senha: string
 }
 
-// A função agora é 'void', pois o sucesso é indicado pelo status 200
-// e pelo cookie que o navegador recebe.
-export async function LoginNovo(loginRequest : LoginRequest): Promise<void> {
-    await api.post("auth/login", loginRequest);
+export interface LoginResponse {
+    token: string
 }
+
+export async function LoginNovo(loginRequest : LoginRequest):Promise<LoginResponse> {
+    const response = await api.post<LoginResponse>("auth/login", loginRequest);
+    return response.data;
+}
+
+
+// const login = async (loginRequest : LoginRequest): Promise<LoginResponse> =>{
+//     const response = await api.post<LoginResponse>("auth/login", loginRequest);
+//     return response.data;
+// }
+
+// const authService ={
+//     login
+// }
+
+// export default authService;

@@ -3,18 +3,16 @@ package com.senac.aulafull.infra.config;
 import com.senac.aulafull.application.services.TokenService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.Arrays;
+
 
 @Component
 public class JwtFilter extends OncePerRequestFilter {
@@ -23,31 +21,50 @@ public class JwtFilter extends OncePerRequestFilter {
     private TokenService tokenService;
 
     @Override
-    protected void doFilterInternal(@NonNull HttpServletRequest request,
-                                    @NonNull HttpServletResponse response,
-                                    @NonNull FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
-        String token = null;
+        String path = request.getRequestURI();
+        if (path.equals("/auth/login")
+                || path.equals("/auth/esqueciminhasenha")
+                || path.equals("/auth/registrarnovasenha")
+                || path.startsWith("/swagger-resources")
+                || path.startsWith("/v3/api-docs")
+                || path.startsWith("/webjars")
+                || path.startsWith("/swagger-ui")) {
 
-        if (request.getCookies() != null) {
-            token = Arrays.stream(request.getCookies())
-                    .filter(c -> "jwt-token".equals(c.getName()))
-                    .map(Cookie::getValue)
-                    .findFirst()
-                    .orElse(null);
+            filterChain.doFilter(request, response);
+            return;
         }
 
-        if (token != null) {
-            try {
+
+        String header = request.getHeader("Authorization");
+
+        try {
+
+
+            if (header != null && header.startsWith("Bearer ")) {
+                String token = header.replace("Bearer ", "");
                 var usuario = tokenService.validarToken(token);
-                var authentication = new UsernamePasswordAuthenticationToken(
-                        usuario, null, usuario.getAuthorities());
-                SecurityContextHolder.getContext().setAuthentication(authentication);
-            } catch (Exception e) {
-                SecurityContextHolder.clearContext();
-            }
-        }
 
-        filterChain.doFilter(request, response);
+                var autorizacao = new UsernamePasswordAuthenticationToken(
+                        usuario,
+                        null,
+                        usuario.autorizacao());
+
+                SecurityContextHolder.getContext().setAuthentication(autorizacao);
+
+                filterChain.doFilter(request,response);
+
+            } else {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.getWriter().write("Token não informado");
+                return;
+            }
+
+        }catch (Exception e){
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().write("Token não informado");
+            return;
+        }
     }
 }

@@ -1,25 +1,21 @@
 import { Outlet } from "react-router-dom";
-import logo from '../../img/logo.png'; // Importe a logo
 
 function LayoutLogin() {
-  const backgroundImage = `url("https://www.canva.com/design/DAG2wDZODpA/Ae9RLM91dO6yhz1wItsIZg/view?utm_content=DAG2wDZODpA&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hb8a65c474c")`;
+  const backgroundImage = `url("https://recreio.com.br/wp-content/uploads/animacoes/burro_dragao_e_filhotes.jpg")`;
 
   return (
     <div
       className="d-flex justify-content-center align-items-center vh-100"
       style={{
         backgroundImage,
-        backgroundSize: "cover",
+        backgroundSize: "contain",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
       }}
     >
       <div className="container">
         <div className="row justify-content-center">
-          <div className="col-12 col-sm-8 col-md-6 col-lg-4 bg-white p-4 rounded shadow text-dark">
-            <div className="text-center mb-4">
-              <img src={logo} alt="Logo" className="rounded-circle" width="100" height="100" />
-            </div>
+          <div className="col-12 col-sm-8 col-md-6 col-lg-4 bg-white p-4 rounded shadow">
             <Outlet />
           </div>
         </div>
